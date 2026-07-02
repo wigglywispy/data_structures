@@ -1,0 +1,490 @@
+﻿DEVELOPING A STUDENT RECORD MANAGEMENT SYSTEM
+USING ARRAYS AND LINKED LISTS IN C++
+(Working Duration: Monday of Week 5 to Monday of Week 10.  Total Marks: 30 Marks)
+Course Code: CT077-3-2
+CLOs Assessed: CLO1, CLO2, CLO3
+Total Marks: 30 Marks
+Group Size: Up to 4 members
+
+CLO
+Description
+Level
+
+CLO1
+Explain various data structures and their applications
+C2 / PLO1
+
+CLO2
+Construct appropriate data structures to solve a given problem
+C3 / PLO2
+
+CLO3
+Demonstrate a solid understanding of how to write solutions using various data structures and algorithms
+P5 / PLO3
+
+Key Structure: Each member submits their own independent source code and takes their own performance measurements (execution time across 4 dataset sizes, memory, Big-O). The group submits one shared written report that combines and compares all four members' findings side by side.
+
+Background:
+Efficient management of student records is a fundamental requirement in any academic institution. Universities must handle large volumes of student data — from enrolments and grades to programme details and contact information — on a daily basis. Poor data management leads to administrative errors, delays in processing, and difficulty in academic decision-making.
+
+Modern student information systems depend on well-designed data structures to perform fast and reliable operations: searching for a specific student, sorting cohorts by academic performance, inserting new enrolments, and deleting withdrawn records. The choice between an array and a linked list fundamentally affects system performance — and that impact becomes measurable when tested against progressively larger datasets.
+
+In this assignment, each team member independently designs, implements, and measures their assigned data structure. The group then collectively compares all four implementations in a shared report — analysing not just which is faster, but how execution time scales with input size, thereby demonstrating Big-O complexity empirically.
+Datasets Provided:
+Four graduated dataset sizes are provided for students.csv so that Big-O growth rates can be observed by measuring each operation at all four sizes:
+File
+Records
+Size
+Purpose for Big-O Analysis
+
+students_500.csv
+500
+~25 KB
+Baseline — O(n²) and O(n log n) both fast; establish starting reference
+
+students_2000.csv
+2,000
+~100 KB
+4× baseline — O(n²) sort should take ~16× longer; gap begins to appear
+
+students_8000.csv
+8,000
+~400 KB
+16× baseline — gap is now clearly visible; use as main comparison point
+
+students_30000.csv
+30,000
+~1.5 MB
+60× baseline — O(n²) becomes dramatically slow; O(log n) proven
+
+programmes.csv
+25
+~2 KB
+Reference table — programme codes, names, faculties, durations
+
+
+Note: Use microseconds (μs) — not milliseconds (ms) — when recording times with C++ <chrono>. Many operations on the smaller datasets will be sub-millisecond and would round to 0 ms.
+
+Expected Big-O Operation Counts — Use This to Confirm Your Analysis:
+Big-O Class
+n=500
+n=2,000
+n=8,000
+n=30,000
+Typical Operations
+
+O(1)
+constant
+~same
+~same
+~same
+Insert at head (Linked List)
+
+O(log n)
+~8 steps
+~11 steps
+~13 steps
+~15 steps
+Binary Search
+
+O(n)
+500
+2,000
+8,000
+30,000
+Linear Search, Display, Count
+
+O(n log n)
+~4,500
+~22,000
+~104,000
+~446,000
+Merge Sort, Quick Sort
+
+O(n²)
+250,000
+4,000,000
+64,000,000
+900,000,000
+Bubble Sort, Selection Sort
+
+How to read this table: If your Sort took X μs at n=500 and roughly 16X μs at n=2,000, you have confirmed O(n²). If it only took ~5X longer, you have confirmed O(n log n). Time your sort at all four sizes and compare the growth ratio to the ratios in this table.
+
+Technical Requirements (per member):
+Design and implement your assigned data structure (Array or Linked List) in C++ from scratch — no built-in containers.
+Implement all operations specified for your part (refer to Task Distribution format below).
+Write a driver program that tests all operations using data loaded from each of the four students.csv files, including edge-case inputs.
+Independently measure: 
+            (a) execution time per operation at all 4 dataset sizes using C++ <chrono> in microseconds, 
+            (b) approximate memory usage, and 
+            (c) Big-O time and space complexity for every operation, justified by your growth-rate 
+                 observations.
+Task & Role Distribution:
+Member
+Assigned Part
+Required Operations
+Individual Deliverable
+
+Team Member 1 (TPNumber, name)
+Part A: Array-based
+Add, Delete, Search, Display, Sort (CGPA)
+Own .cpp source file(s)
+Own execution time measurements (4 dataset sizes)
+Own Big-O complexity analysis
+
+Team Member 2 (TPNumber, name)
+Part A: Array-based
+Add, Delete, Search, Display, Sort (CGPA)
+Own .cpp source file(s)
+Own execution time measurements (4 dataset sizes)
+Own Big-O complexity analysis
+
+Team Member 3 (TPNumber, name)
+Part B: Linked List
+Insert (begin/end/position), Delete, Search, Display, Count
+Own .cpp source file(s)
+Own execution time measurements (4 dataset sizes)
+Own Big-O complexity analysis
+
+Team Member 4 (TPNumber, name)
+Part B: Linked List
+Insert (begin/end/position), Delete, Search, Display, Count
+Own .cpp source file(s)
+Own execution time measurements (4 dataset sizes)
+Own Big-O complexity analysis
+
+Note: Members 1 & 2 both independently implement the Array-based version. Members 3 & 4 both independently implement the Linked List-based version. Both members of the same type must use different sorting algorithms (e.g., one uses Bubble Sort, the other uses Merge Sort) — this enriches the group's Big-O comparison and directly demonstrates the difference between O(n²) and O(n log n).
+Minimum Requirements for Lab Work #1
+
+Group Size: Each group may have up to FOUR (4) members.
+
+Individual Data Structure Implementations:
+
+a)  Array-Based Implementation — Members 1 & 2 (each independently)
+Implement a student record system using a static or dynamic array. The system must support:
+Add: Insert a new student record (Student ID, Full Name, Programme, Year of Study, CGPA).
+Delete: Remove a student record by Student ID.
+Search: Find a student by Student ID or by Name.
+Display: List all student records currently stored.
+Sort: Sort all records by CGPA ascending or descending. Members 1 and 2 must use different sorting algorithms (e.g., one uses Bubble Sort, the other uses Merge Sort).
+
+b)  Linked List-Based Implementation — Members 3 & 4 (each independently)
+Implement the same system using a Singly Linked List. The system must support:
+Insert: Add a new student record at the beginning, end, or a specified position.
+Delete: Remove a node by Student ID.
+Search: Find a student by Student ID or by Name.
+Display: Traverse and display all records.
+Count: Return the total number of records in the list.
+
+Individual Performance Measurements (each member, own code, all 4 dataset sizes):
+Load each of the four dataset files (students_500.csv, students_2000.csv, students_8000.csv, students_30000.csv) into your structure and time every operation at each size using C++ <chrono> in microseconds (μs).
+Estimate approximate memory usage for each dataset size.
+Derive the Big-O time and space complexity for every operation and justify each by comparing your measured growth ratios to the theoretical table on Page 1.
+Record all results in your Individual Performance Record template (Page 4) and include it in both your individual ZIP and the group report.
+
+Algorithm Requirements:
+Each member must independently implement at least one sorting algorithm. Members sharing the same part type must use different algorithms — this is mandatory for the group's comparative analysis.
+Each member must implement at least one searching algorithm (Linear Search or Binary Search). Implementing both is strongly encouraged so that O(n) vs O(log n) can be compared directly.
+
+Error Handling (each member's own code):
+Handle: empty structure operations, duplicate Student IDs, deletion of non-existent records, invalid CGPA (< 0.0 or > 4.0), and malformed CSV input lines.
+
+Restrictions:
+No built-in C++ containers — <vector>, <list>, <array>, <algorithm>, etc. are not permitted. All data structures and algorithms must be implemented from scratch.
+Programming language: C++ using Visual Studio or CodeBlocks.
+
+
+Submission Guidelines #1: Individual Code Submission — Lab Work #1 (15 Marks)
+Each member submits their own .cpp independently. Do NOT combine group members' code into a single ZIP.
+Programming Language: C++ — Visual Studio or CodeBlocks. Code must compile and run without errors.
+No built-in containers: Implement all data structures and algorithms from scratch.
+Individual .cpp Submission (one per member):
+Each member submits one .cpp containing only their own .cpp and the dataset files.
+File naming: <StudentID>_<Name>_CT077_LW1.cpp  e.g., "TP012345_JohnDoe_CT077_LW1.cpp"
+Do NOT include other group members' code. Each .cpp must be entirely one student's independent work.
+Contents of each member's source code file:
+All .cpp and .hpp source files for the member's own implementation (array-based OR linked list-based).
+A README.txt explaining how to compile and run the program.
+All four dataset files: students_500.csv, students_2000.csv, students_8000.csv, students_30000.csv, and programmes.csv.
+DATASET_README.txt (provided with the assignment files — explains how to use the 4 sizes for Big-O analysis).
+Individual Performance Record — completed template (Page 4) saved as e.g., TP012345_PerfRecord.txt.
+Video Recording (one group video, uploaded by team leader):
+Each member demos their own code — live program execution across at least two dataset sizes, explaining their implementation, algorithm choice, and performance measurement results.
+Each member speaks for a maximum of 5 minutes.
+Total video duration: maximum 30 minutes. Only the first 30 minutes will be assessed if exceeded.
+Compress video to under 200 MB. Record at normal speed (1x) — no speed adjustments.
+Video naming: <GroupNo>_<LeaderID>_<M1ID>_<M2ID>_<M3ID>.mp4
+ch member completes independently)
+Individual Performance Record Template.
+Instructions: Complete this table for your own implementation. Run your code against all four dataset files and record the time for each operation in microseconds (μs) using C++ <chrono>. Then derive your Big-O class from the observed growth ratios (compare with the table on Page 1). Include this completed record in both your individual and the group report.
+
+Member Name / ID: ______________________________  Part: [ ] Array     [ ] Linked List
+
+Sorting Algorithm: ______________________________  
+
+Searching Algorithm: ______________________________
+
+Measurement Unit: Microseconds (μs) via C++ <chrono>      Date Measured: _____________
+Operation
+n=500 (μs)
+n=2,000 (μs)
+n=8,000 (μs)
+n=30,000 (μs)
+Big-O Time
+Big-O Space
+Notes
+
+Add / Insert
+___
+___
+___
+___
+O( ? )
+O( ? )
+
+
+Delete by Student ID
+___
+___
+___
+___
+O( ? )
+O( ? )
+
+
+Search — Linear
+___
+___
+___
+___
+O( ? )
+O( ? )
+
+
+Search — Binary *
+___
+___
+___
+___
+O( ? )
+O( ? )
+
+
+Sort by CGPA
+___
+___
+___
+___
+O( ? )
+O( ? )
+
+
+Display All
+___
+___
+___
+___
+O( ? )
+O( ? )
+
+
+Count  (LL only) **
+___
+___
+___
+___
+O( ? )
+O( ? )
+
+
+
+* Binary Search is only applicable after the array is sorted. LL members should note N/A for binary search.
+** Count operation is specific to Linked List implementation. Array members should note N/A.
+Growth Ratio Analysis (complete for Sort and Search to confirm your Big-O):
+Operation
+Time at n=2,000 ÷ Time at n=500 = ?
+Expected ratio if O(n²)=16× | O(n log n)=≈5× | O(n)=4×
+
+Sort by CGPA
+_____ ÷ _____ = _____×
+
+
+Search (Linear)
+_____ ÷ _____ = _____×
+
+
+Search (Binary)
+_____ ÷ _____ = _____×
+
+
+
+Key Observations / Justification of Big-O:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Submission Guidelines #2: Group Documentation — Solution Work (15 Marks)
+ONE report per group. Each member contributes their own section, plus all four findings are compiled into a unified cross-member comparison.
+What to include in the group documentation:
+Cover Page
+Workload Matrix Table with Signatures
+Each member's contribution percentage impacts their individual final mark.
+Theoretical Explanation
+Design and logic of the array and linked list data containers (node structure, memory, operations).
+Each sorting and searching algorithm used by any group member, with Big-O analysis.
+Individual Sections (one section per member)
+Each member writes their own sub-section covering: implementation explanation, I/O screenshots, and completed Individual Performance Record table.
+Cross-Member Comparison Table
+A single unified table comparing all four members' execution times for each operation (sample template as below). Fill in actual measured values from each member's Performance Record.
+
+Operation
+M1: Array (μs)
+M2: Array (μs)
+M3: Linked List (μs)
+M4: Linked List (μs)
+Best
+
+Add / Insert
+
+
+
+
+
+
+Delete by ID
+
+
+
+
+
+
+Search by ID
+
+
+
+
+
+
+Search by Name
+
+
+
+
+
+
+Sort by CGPA
+
+
+
+
+
+
+Display All
+
+
+
+
+
+
+
+Summary Discussion
+Interpret the comparison — what do the differences in times and Big-O reveal about algorithm choices and data structures?
+Why might two members implementing the same data structure (e.g., both doing Array) get different results? Discuss algorithm selection, implementation variations, and dataset handling.
+Conclusion and Reflection
+Group recommendation: which data structure is better suited for student record management, based on all four members' combined evidence?
+Each member writes 1–2 sentences of personal reflection.
+References (if applicable)
+APA format. Failure to reference code is treated as plagiarism.
+Appendix (if applicable)
+
+Submission & Formatting:
+File Naming: <GroupNo>_<LeaderID>_<M1>_<M2>_<M3>.docx  
+Max Pages: 30 pages 
+Max Words: 4500 words
+Duedate: Refer to the Moodle
+
+MARKING CRITERIA
+(Lab Evaluation Work #1 - 15 MARKS)
+This Lab Evaluation Work #1 will be evaluated according to the following performance criteria: 
+Assessment Components
+Inclusive
+15 Marks
+
+CLO3: Lab Evaluation Task #1 – 30-Minute Video Recording(Assessment will be based on individual performance)
+
+
+Practical Skills: Use of Data Structures & Algorithms + Personal Understanding 
+
+Utilization of data structures
+
+Technical Proficiency
+
+
+Implementation of relevant algorithms
+
+Technical Proficiency
+
+
+Demonstrates understanding of data structures/algorithms used
+Comprehensive Understanding
+
+
+
+Justifies choices of structures/algorithms
+
+Insightful Justification
+
+
+
+MARKING CRITERIA
+(Solution Work - 15 MARKS)
+This solution work will be evaluated according to the following performance criteria: 
+Assessment Components
+Inclusive
+15 Marks
+
+CLO2: Solution Work - Documentation(Assessment will be based on group component)
+
+Theoretical Explanation (e.g., Data Structures, Algorithms)
+Clear explanation
+
+
+Input Output Screenshots 
+Adequate Screenshots
+
+
+Summary Discussions (Inclusive Time and/or Space Complexity)
+Clear and insightful analysis
+
+
+Conclusion & Reflection
+(Other Relevant / Importance Discussions)
+Clearly highlighted and insightful
+
+
+Content Organization
+Well-structured and logical flow
+
+
+Approximation of Total Pages for the documentation: 30 (max).
+Approximation of Words for the documentation: 4500 words (max)
+Academic Integrity: All individual code submissions will be cross-compared within the group and checked for plagiarism. Code sharing between any two students — even within the same group — constitutes academic dishonesty and will result in a mark of zero for all involved members, with further disciplinary action under APU's academic regulations. 
+
